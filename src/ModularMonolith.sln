@@ -31,6 +31,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModularMonolith.Modules.Acc
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModularMonolith.Modules.Account.Endpoints", "modules\Account\ModularMonolith.Modules.Account.Endpoints\ModularMonolith.Modules.Account.Endpoints.csproj", "{1C6B2DC9-2F82-4287-B6D6-CEE3481C9136}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Notification", "Notification", "{CDA4E1B4-7D7F-46E1-A260-49370C558E78}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModularMonolith.Modules.Notification.Domain", "modules\Notification\ModularMonolith.Modules.Notification.Domain\ModularMonolith.Modules.Notification.Domain.csproj", "{9981E5D4-7C1A-4417-BCB4-98C7F3940F40}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModularMonolith.Modules.Notification.Application", "modules\Notification\ModularMonolith.Modules.Notification.Application\ModularMonolith.Modules.Notification.Application.csproj", "{DE5D8975-BF02-43F6-8252-C65DCC47A2CB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,6 +75,14 @@ Global
 		{1C6B2DC9-2F82-4287-B6D6-CEE3481C9136}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1C6B2DC9-2F82-4287-B6D6-CEE3481C9136}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1C6B2DC9-2F82-4287-B6D6-CEE3481C9136}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9981E5D4-7C1A-4417-BCB4-98C7F3940F40}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9981E5D4-7C1A-4417-BCB4-98C7F3940F40}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9981E5D4-7C1A-4417-BCB4-98C7F3940F40}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9981E5D4-7C1A-4417-BCB4-98C7F3940F40}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DE5D8975-BF02-43F6-8252-C65DCC47A2CB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE5D8975-BF02-43F6-8252-C65DCC47A2CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE5D8975-BF02-43F6-8252-C65DCC47A2CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DE5D8975-BF02-43F6-8252-C65DCC47A2CB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -87,6 +101,9 @@ Global
 		{7B38E894-C5C2-4C26-B0FC-7E63E6EAD2F7} = {1C2B785B-845F-4B2E-B324-6168BDC5ED9D}
 		{5EB6FE95-6B92-4D01-9453-A669E10C50C7} = {1C2B785B-845F-4B2E-B324-6168BDC5ED9D}
 		{1C6B2DC9-2F82-4287-B6D6-CEE3481C9136} = {1C2B785B-845F-4B2E-B324-6168BDC5ED9D}
+		{CDA4E1B4-7D7F-46E1-A260-49370C558E78} = {CA6EC70D-83C1-4449-9642-19D2F7ADC252}
+		{9981E5D4-7C1A-4417-BCB4-98C7F3940F40} = {CDA4E1B4-7D7F-46E1-A260-49370C558E78}
+		{DE5D8975-BF02-43F6-8252-C65DCC47A2CB} = {CDA4E1B4-7D7F-46E1-A260-49370C558E78}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {58DA7D7C-EB28-4335-9B61-033B4D1527DC}
