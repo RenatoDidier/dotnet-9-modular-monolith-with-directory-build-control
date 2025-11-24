@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ModularMonolith.Modules.Account.Application\ModularMonolith.Modules.Account.Application.csproj" />
+    <ProjectReference Include="..\ModularMonolith.Modules.Account.Infrastructure\ModularMonolith.Modules.Account.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

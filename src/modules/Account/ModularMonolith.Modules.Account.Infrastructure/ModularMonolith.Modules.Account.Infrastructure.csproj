@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\external\ModularMonolith.Core.Infrastructure\ModularMonolith.Core.Infrastructure.csproj" />
+    <ProjectReference Include="..\ModularMonolith.Modules.Account.Application\ModularMonolith.Modules.Account.Application.csproj" />
+  </ItemGroup>
+
 </Project>
