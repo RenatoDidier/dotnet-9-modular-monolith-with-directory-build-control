@@ -1,0 +1,48 @@
+<Project>
+
+    <PropertyGroup>
+        <RootPath Condition="'$(RootPath)' == '' Or !HasTrailingSlash('$(RootPath)')">$(MSBuildThisFileDirectory)</RootPath>
+        <CorePath Condition="'$(CorePath)' == '' Or !HasTrailingSlash('$(CorePath)')">$(RootPath)core</CorePath>
+        <ExternalPath Condition="'$(ExternalPath)' == '' Or !HasTrailingSlash('$(ExternalPath)')">$(RootPath)external</ExternalPath>
+        <ExternalPrivatePath Condition="'$(ExternalPrivatePath)' == ''">$(ExternalPath)\private</ExternalPrivatePath>
+        <ModulePath Condition="'$(ModulePath)' == ''  Or !HasTrailingSlash('$(ModulePath)')">$(RootPath)modules</ModulePath>
+        <CurrentModuleName>$([System.String]::Copy('$(MSBuildProjectName)').Split('.')[2])</CurrentModuleName>
+    </PropertyGroup>
+    <ItemGroup>
+        <Modules Include="Account;Notification">
+            <ModuleEndpoint>$(ModulePath)\%(Modules.Identity)\ModularMonolith.Modules.%(Modules.Identity).Endpoints\ModularMonolith.Modules.%(Modules.Identity).Endpoints.csproj</ModuleEndpoint>
+        </Modules>
+    </ItemGroup>
+
+    <ItemGroup Condition=" $(MSBuildProjectName.EndsWith('.Core.Application')) ">
+        <ProjectReference Include="$(CorePath)\ModularMonolith.Core.Domain\ModularMonolith.Core.Domain.csproj" />
+    </ItemGroup>
+    <ItemGroup Condition=" $(MSBuildProjectName.EndsWith('.Core.Infrastructure')) ">
+        <ProjectReference Include="$(CorePath)\ModularMonolith.Core.Application\ModularMonolith.Core.Application.csproj" />
+    </ItemGroup>
+    <ItemGroup Condition=" $(MSBuildProjectName.EndsWith('.Core.API')) ">
+        <ProjectReference Include="$(CorePath)\ModularMonolith.Core.Application\ModularMonolith.Core.Application.csproj" />
+        <ProjectReference Include="$(ExternalPath)\ModularMonolith.Core.Infrastructure\ModularMonolith.Core.Infrastructure.csproj" />
+
+        <ProjectReference Include="@(Modules->'%(ModuleEndpoint)')" />
+    </ItemGroup>
+
+    <ItemGroup Condition=" $(MSBuildProjectName.Contains('.Modules.')) AND $(MSBuildProjectName.EndsWith('.Domain')) ">
+        <ProjectReference Include="$(CorePath)\ModularMonolith.Core.Domain\ModularMonolith.Core.Domain.csproj" />
+    </ItemGroup>
+    <ItemGroup Condition=" $(MSBuildProjectName.Contains('.Modules.')) AND $(MSBuildProjectName.EndsWith('.Application')) ">
+        <ProjectReference Include="$(CorePath)\ModularMonolith.Core.Application\ModularMonolith.Core.Application.csproj" />
+
+        <ProjectReference Include="$(ModulePath)\$(CurrentModuleName)\ModularMonolith.Modules.$(CurrentModuleName).Domain\ModularMonolith.Modules.$(CurrentModuleName).Domain.csproj" />
+    </ItemGroup>
+    <ItemGroup Condition=" $(MSBuildProjectName.Contains('.Modules.')) AND $(MSBuildProjectName.EndsWith('.Infra')) ">
+        <ProjectReference Include="$(ExternalPath)\ModularMonolith.Core.Infrastructure\ModularMonolith.Core.Infrastructure.csproj" />
+
+        <ProjectReference Include="$(ModulePath)\$(CurrentModuleName)\ModularMonolith.Modules.$(CurrentModuleName).Application\ModularMonolith.Modules.$(CurrentModuleName).Application.csproj" />
+    </ItemGroup>
+    <ItemGroup Condition=" $(MSBuildProjectName.Contains('.Modules.')) AND $(MSBuildProjectName.EndsWith('.Endpoints')) ">
+        <ProjectReference Include="$(ModulePath)\$(CurrentModuleName)\ModularMonolith.Modules.$(CurrentModuleName).Application\ModularMonolith.Modules.$(CurrentModuleName).Application.csproj" />
+        <ProjectReference Include="$(ModulePath)\$(CurrentModuleName)\ModularMonolith.Modules.$(CurrentModuleName).Infra\ModularMonolith.Modules.$(CurrentModuleName).Infra.csproj" />
+    </ItemGroup>
+
+</Project>

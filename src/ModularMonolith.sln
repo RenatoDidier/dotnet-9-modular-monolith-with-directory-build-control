@@ -27,8 +27,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModularMonolith.Modules.Acc
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModularMonolith.Modules.Account.Application", "modules\Account\ModularMonolith.Modules.Account.Application\ModularMonolith.Modules.Account.Application.csproj", "{7B38E894-C5C2-4C26-B0FC-7E63E6EAD2F7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModularMonolith.Modules.Account.Infrastructure", "modules\Account\ModularMonolith.Modules.Account.Infrastructure\ModularMonolith.Modules.Account.Infrastructure.csproj", "{5EB6FE95-6B92-4D01-9453-A669E10C50C7}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModularMonolith.Modules.Account.Endpoints", "modules\Account\ModularMonolith.Modules.Account.Endpoints\ModularMonolith.Modules.Account.Endpoints.csproj", "{1C6B2DC9-2F82-4287-B6D6-CEE3481C9136}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Notification", "Notification", "{CDA4E1B4-7D7F-46E1-A260-49370C558E78}"
@@ -40,6 +38,19 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModularMonolith.Modules.Notification.Infra", "modules\Notification\ModularMonolith.Modules.Notification.Infra\ModularMonolith.Modules.Notification.Infra.csproj", "{CD8F2B2A-270F-4883-90EB-7AB4AA94B6F5}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModularMonolith.Modules.Notification.Endpoints", "modules\Notification\ModularMonolith.Modules.Notification.Endpoints\ModularMonolith.Modules.Notification.Endpoints.csproj", "{DB27ED9D-69B4-4991-8B89-2A2FAFD48ED3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "eng", "eng", "{14CAFBD3-1BA1-4E14-BC7E-FECF9916887A}"
+	ProjectSection(SolutionItems) = preProject
+		Directory.Build.props = Directory.Build.props
+		Directory.Packages.props = Directory.Packages.props
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Build", "Build", "{B6D33D0E-B81D-40A7-B396-336952CB2C3E}"
+	ProjectSection(SolutionItems) = preProject
+		Directory.Build.Reference.props = Directory.Build.Reference.props
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModularMonolith.Modules.Account.Infra", "modules\Account\ModularMonolith.Modules.Account.Infra\ModularMonolith.Modules.Account.Infra.csproj", "{F7A21946-5D57-44AF-A4F6-EA1BDCB838D5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -71,10 +82,6 @@ Global
 		{7B38E894-C5C2-4C26-B0FC-7E63E6EAD2F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7B38E894-C5C2-4C26-B0FC-7E63E6EAD2F7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7B38E894-C5C2-4C26-B0FC-7E63E6EAD2F7}.Release|Any CPU.Build.0 = Release|Any CPU
-		{5EB6FE95-6B92-4D01-9453-A669E10C50C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5EB6FE95-6B92-4D01-9453-A669E10C50C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{5EB6FE95-6B92-4D01-9453-A669E10C50C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{5EB6FE95-6B92-4D01-9453-A669E10C50C7}.Release|Any CPU.Build.0 = Release|Any CPU
 		{1C6B2DC9-2F82-4287-B6D6-CEE3481C9136}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{1C6B2DC9-2F82-4287-B6D6-CEE3481C9136}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1C6B2DC9-2F82-4287-B6D6-CEE3481C9136}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -95,6 +102,10 @@ Global
 		{DB27ED9D-69B4-4991-8B89-2A2FAFD48ED3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DB27ED9D-69B4-4991-8B89-2A2FAFD48ED3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DB27ED9D-69B4-4991-8B89-2A2FAFD48ED3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F7A21946-5D57-44AF-A4F6-EA1BDCB838D5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F7A21946-5D57-44AF-A4F6-EA1BDCB838D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F7A21946-5D57-44AF-A4F6-EA1BDCB838D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F7A21946-5D57-44AF-A4F6-EA1BDCB838D5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -111,13 +122,14 @@ Global
 		{1C2B785B-845F-4B2E-B324-6168BDC5ED9D} = {CA6EC70D-83C1-4449-9642-19D2F7ADC252}
 		{24E64DCE-9C9A-4DEE-A09A-5F46461E541F} = {1C2B785B-845F-4B2E-B324-6168BDC5ED9D}
 		{7B38E894-C5C2-4C26-B0FC-7E63E6EAD2F7} = {1C2B785B-845F-4B2E-B324-6168BDC5ED9D}
-		{5EB6FE95-6B92-4D01-9453-A669E10C50C7} = {1C2B785B-845F-4B2E-B324-6168BDC5ED9D}
 		{1C6B2DC9-2F82-4287-B6D6-CEE3481C9136} = {1C2B785B-845F-4B2E-B324-6168BDC5ED9D}
 		{CDA4E1B4-7D7F-46E1-A260-49370C558E78} = {CA6EC70D-83C1-4449-9642-19D2F7ADC252}
 		{9981E5D4-7C1A-4417-BCB4-98C7F3940F40} = {CDA4E1B4-7D7F-46E1-A260-49370C558E78}
 		{DE5D8975-BF02-43F6-8252-C65DCC47A2CB} = {CDA4E1B4-7D7F-46E1-A260-49370C558E78}
 		{CD8F2B2A-270F-4883-90EB-7AB4AA94B6F5} = {CDA4E1B4-7D7F-46E1-A260-49370C558E78}
 		{DB27ED9D-69B4-4991-8B89-2A2FAFD48ED3} = {CDA4E1B4-7D7F-46E1-A260-49370C558E78}
+		{B6D33D0E-B81D-40A7-B396-336952CB2C3E} = {14CAFBD3-1BA1-4E14-BC7E-FECF9916887A}
+		{F7A21946-5D57-44AF-A4F6-EA1BDCB838D5} = {1C2B785B-845F-4B2E-B324-6168BDC5ED9D}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {58DA7D7C-EB28-4335-9B61-033B4D1527DC}
